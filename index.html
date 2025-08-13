@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>图文排版生成器（初版）</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>图文排版生成器 · 初版</h1>
+    <p>输入文字、选择背景与尺寸，自动排版，一键导出 PNG</p>
+  </header>
+
+  <main class="container">
+    <section class="controls">
+      <div class="group">
+        <label>文案内容</label>
+        <textarea id="textInput" rows="8" placeholder="在这里输入你的文案，支持换行……"></textarea>
+      </div>
+
+      <div class="row">
+        <div class="group">
+          <label>字体</label>
+          <select id="fontFamily">
+            <option value="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif">系统默认（含中文）</option>
+            <option value="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Arial, sans-serif">雅黑/苹方</option>
+            <option value="Georgia, 'Times New Roman', serif">衬线（Georgia）</option>
+            <option value="'Courier New', monospace">等宽（Courier New）</option>
+          </select>
+        </div>
+        <div class="group">
+          <label>文字大小</label>
+          <input id="fontSize" type="range" min="24" max="120" value="64" />
+          <span id="fontSizeVal">64</span> px
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="group">
+          <label>文字颜色</label>
+          <input id="fontColor" type="color" value="#111111" />
+        </div>
+        <div class="group">
+          <label>对齐</label>
+          <select id="textAlign">
+            <option value="center">居中</option>
+            <option value="left">左对齐</option>
+            <option value="right">右对齐</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="group">
+          <label>行距</label>
+          <input id="lineHeight" type="range" min="1.0" max="2.0" step="0.05" value="1.3" />
+          <span id="lineHeightVal">1.3</span>
+        </div>
+        <div class="group">
+          <label>内边距（左右）</label>
+          <input id="paddingX" type="range" min="40" max="180" step="4" value="96" />
+          <span id="paddingXVal">96</span> px
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="group">
+          <label>画布尺寸</label>
+          <select id="sizePreset">
+            <option value="1080x1920">1080 × 1920（小红书竖图）</option>
+            <option value="1080x1350">1080 × 1350（Ins 4:5）</option>
+            <option value="1080x1080">1080 × 1080（正方形）</option>
+          </select>
+        </div>
+        <div class="group">
+          <label>背景颜色</label>
+          <input id="bgColor" type="color" value="#ffffff" />
+        </div>
+      </div>
+
+      <div class="group">
+        <label>内置背景图案（点选即可）</label>
+        <div class="thumbs" id="bgThumbs">
+          <img src="assets/bg_warm_gradient.png" alt="warm" data-path="assets/bg_warm_gradient.png">
+          <img src="assets/bg_cool_gradient.png" alt="cool" data-path="assets/bg_cool_gradient.png">
+          <img src="assets/bg_dots.png" alt="dots" data-path="assets/bg_dots.png">
+          <img src="assets/bg_grid.png" alt="grid" data-path="assets/bg_grid.png">
+          <img src="assets/bg_radial.png" alt="radial" data-path="assets/bg_radial.png">
+          <img src="assets/bg_stripes.png" alt="stripes" data-path="assets/bg_stripes.png">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="group">
+          <label>上传自定义背景</label>
+          <input id="bgUpload" type="file" accept="image/*" />
+        </div>
+        <button id="clearBg" class="secondary">清除背景图，仅使用背景色</button>
+      </div>
+
+      <div class="actions">
+        <button id="downloadBtn">下载 PNG</button>
+      </div>
+    </section>
+
+    <section class="preview">
+      <canvas id="canvas" width="1080" height="1920"></canvas>
+    </section>
+  </main>
+
+  <footer>
+    <small>初版 · 纯前端 · 可部署 GitHub Pages</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
